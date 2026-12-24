@@ -1,0 +1,55 @@
+---
+import { Button } from 'texuli/button';
+import { Link } from 'texuli/typography';
+import { brand } from '@/brand.ts';
+import Theatre from '@/components/Theatre.svelte';
+import Room from '@/layouts/Room.astro';
+import { scenes } from '@/scenes/index.ts';
+---
+
+<Room title="Wasm Lab: what a browser tab can really do" description="A black hole, a million particles, lava, programs that breed. Interactive WebAssembly scenes that your own processor computes, live, in a browser tab.">
+  <main>
+    <div class="stage">
+      <Theatre client:load bare slug="million" hint="A million particles that move away from your pointer." />
+      <div class="title">
+        <h1>This is a browser tab.</h1>
+        <p>A million particles, and your own processor moves every one of them. Touch them.</p>
+        <div><Button size="lg" href={`/${scenes[1].slug}/`}>Show me more</Button></div>
+      </div>
+    </div>
+    <ul>
+      {scenes.map((scene, k) => (
+        <li class={k % 3 === 0 ? 'wide' : ''}>
+          <a href={`/${scene.slug}/`}>
+            <img src={`/posters/${scene.slug}.jpg`} width="1600" height="900" alt="" loading={k ? 'lazy' : 'eager'} />
+            <span><strong>{scene.title}</strong>{scene.line}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <footer>
+      <p>
+        Written in Rust, compiled to WebAssembly, and nothing here is a video. By <Link href={brand.author.url}>{brand.author.name}</Link>. The <Link href={brand.repository}>source</Link> is open. Buttons and sliders are from <Link href="https://texuli.com">Texuli</Link>, made by the author's company.
+      </p>
+    </footer>
+  </main>
+</Room>
+
+<style>
+  .title { position: absolute; inset-inline: 0; inset-block-end: 0; padding: 8rem 1.5rem 3.5rem; text-align: center; pointer-events: none; background: linear-gradient(transparent, rgb(5 4 11 / 0.9)); }
+  .title :global(a) { pointer-events: auto; }
+  h1 { font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1; letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
+  .title p { font-size: clamp(1.05rem, 2vw, 1.3rem); margin: 1rem auto 1.5rem; max-inline-size: 40ch; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); }
+  .wide { grid-column: 1 / -1; }
+  li a { color: inherit; position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; text-decoration: none; }
+  .wide a { aspect-ratio: 21 / 9; }
+  img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; transition: transform 0.6s; }
+  a:hover img { transform: scale(1.03); }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+  li span { position: absolute; inset-inline: 0; inset-block-end: 0; padding: 5rem 1.5rem 1.3rem; background: linear-gradient(transparent, rgb(5 4 11 / 0.88)); }
+  li strong { display: block; font-size: clamp(1.4rem, 3.2vw, 2.4rem); line-height: 1.15; letter-spacing: -0.02em; }
+  footer { max-inline-size: 60ch; margin: auto; padding: 4rem 1.5rem; text-align: center; color: #c9c4ea; }
+  @media (max-width: 700px) { ul { grid-template-columns: 1fr; } .wide a { aspect-ratio: 16 / 9; } }
+  @media (prefers-reduced-motion: reduce) { img { transition: none; } }
+</style>

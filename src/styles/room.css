@@ -1,0 +1,16 @@
+/* Colors, type and controls come from Texuli. This is only the room. */
+:root {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: #05040b;
+  color: var(--tx-foreground);
+  font-family: var(--tx-type-body-family);
+  line-height: 1.6;
+}
+.stage {
+  position: relative;
+  block-size: 100svh;
+  min-block-size: 34rem;
+}

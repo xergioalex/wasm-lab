@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.cache/
+target/
+test-results/
+tmp/
+.env*
+*.log

@@ -1,0 +1,49 @@
+---
+import { Button } from 'texuli/button';
+import { Link } from 'texuli/typography';
+import { brand } from '@/brand.ts';
+import Theatre from '@/components/Theatre.svelte';
+import Room from '@/layouts/Room.astro';
+import { scenes } from '@/scenes/index.ts';
+
+export const getStaticPaths = () =>
+  scenes.map((scene, k) => ({
+    params: { scene: scene.slug },
+    props: {
+      scene,
+      next: scenes[(k + 1) % scenes.length] ?? scene,
+      previous: scenes[(k + scenes.length - 1) % scenes.length] ?? scene,
+    },
+  }));
+const { scene, next, previous } = Astro.props;
+---
+
+<Room title={`${scene.title} · ${brand.name}`} description={`${scene.line} An interactive WebAssembly scene that runs in your browser.`} image={scene.slug}>
+  <main>
+    <div class="stage">
+      <Theatre client:load slug={scene.slug} hint={scene.hint} previous={`/${previous.slug}/`} next={`/${next.slug}/`} />
+      <div class="top">
+        <Button size="sm" variant="ghost" href="/" aria-label="Wasm Lab, all the scenes">←</Button>
+        <h1>{scene.title}</h1>
+        <span class="how"><Button size="sm" variant="ghost" href="#how">How it works</Button></span>
+        <Button size="sm" variant="outline" href={`/${next.slug}/`} aria-label={`Next: ${next.title}`}>Next<span class="how">: {next.title}</span></Button>
+      </div>
+    </div>
+    <section id="how">
+      <h2>{scene.line}</h2>
+      <p>{scene.how}</p>
+      <p>{scene.why}</p>
+      <p>
+        <Link href={`${brand.repository}/tree/main/${scene.slug === 'breed' ? 'src/lib/assemble.ts' : `engines/${scene.slug}/src/lib.rs`}`}>Read the source</Link>
+      </p>
+    </section>
+  </main>
+</Room>
+
+<style>
+  .top { position: absolute; z-index: 2; inset-block-start: 0.7rem; inset-inline-start: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; max-inline-size: calc(100% - 15rem); }
+  h1 { font-size: 1.1rem; margin: 0 0.5rem 0 0; text-shadow: 0 0 0.6rem #000; }
+  section { max-inline-size: 62ch; margin: 0 auto; padding: 5rem 1.25rem 7rem; font-size: 1.1rem; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.15; text-wrap: balance; }
+  @media (max-width: 700px) { .how { display: none; } .top { max-inline-size: calc(100% - 5.5rem); } }
+</style>
