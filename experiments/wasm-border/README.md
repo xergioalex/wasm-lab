@@ -14,7 +14,7 @@ Node 26 on an Intel i7-7700, December 2026. Your machine will give other numbers
 `measure.mjs` takes the two compiled modules. It rotates the order of the three sides in each round, and stops if their answers differ.
 
 ```bash
-rustc --edition 2024 --crate-type cdylib --target wasm32-unknown-unknown -C opt-level=3 border.rs -o rust.wasm
+rustc --edition 2024 --crate-type cdylib --target wasm32-unknown-unknown -C opt-level=3 -C lto=fat -C codegen-units=1 -C panic=abort -C strip=symbols border.rs -o rust.wasm
 blood build border.root --release --cdylib --target wasm32-unknown-unknown -o blood.wasm
 node measure.mjs rust.wasm blood.wasm
 ```
