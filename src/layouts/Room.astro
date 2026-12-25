@@ -4,15 +4,57 @@ import '../styles/generated/brand.css';
 import '../../kit/styles/fonts.css';
 import '../styles/room.css';
 import { brand } from '@/brand.ts';
+import { scenes } from '@/scenes/index.ts';
 
 interface Props {
   title: string;
   description: string;
   image?: string;
+  lost?: boolean;
 }
-const { title, description, image = 'million' } = Astro.props;
+const { title, description, image = 'million', lost = false } = Astro.props;
 const url = new URL(Astro.url.pathname, brand.site).href;
 const picture = new URL(`/posters/${image}.jpg`, brand.site).href;
+const author = { '@type': 'Person', name: brand.author.name, url: brand.author.url };
+const website = { '@type': 'WebSite', name: brand.name, url: `${brand.site}/` };
+const home = Astro.url.pathname === '/';
+/** Only things that the visitor can also see. */
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'LearningResource',
+      name: title,
+      description,
+      url,
+      image: picture,
+      learningResourceType: home ? 'Interactive lab' : 'Interactive scene',
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      license: `${brand.repository}/blob/main/LICENSE`,
+      isPartOf: website,
+      author,
+    },
+    home
+      ? {
+          '@type': 'ItemList',
+          name: 'Scenes',
+          itemListElement: scenes.map((scene, k) => ({
+            '@type': 'ListItem',
+            position: k + 1,
+            name: scene.title,
+            url: `${brand.site}/${scene.slug}/`,
+          })),
+        }
+      : {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: brand.name, item: `${brand.site}/` },
+            { '@type': 'ListItem', position: 2, name: title.split(' · ')[0], item: url },
+          ],
+        },
+  ],
+};
 ---
 
 <!doctype html>
@@ -23,16 +65,21 @@ const picture = new URL(`/posters/${image}.jpg`, brand.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#05040b" />
-    <link rel="canonical" href={url} />
+    {lost ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
+    <meta property="og:site_name" content={brand.name} />
     <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content={`${title}, a picture of the scene`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="author" content={brand.author.name} />
+    {!lost && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body><slot /></body>
 </html>

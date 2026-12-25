@@ -1,0 +1,6 @@
+Package {
+    name: "wasm-border"
+    entry: "border.root"
+    caps: []
+    ffi: Ffi { symbols: ["lab_*"] }
+}

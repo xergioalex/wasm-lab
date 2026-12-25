@@ -12,6 +12,8 @@ Seven interactive scenes about what WebAssembly can do in a browser tab. Everyth
 | Nobody taught them | 500 cars with small neural networks that evolve |
 | Ten thousand years of rain | Erosion, drop by drop |
 
+Live at [wasm.xergioalex.com](https://wasm.xergioalex.com). The article: [WebAssembly: The Quiet Guest in Your Browser](https://xergioalex.com/blog/why-webassembly-matters/) ([español](https://xergioalex.com/es/blog/why-webassembly-matters/)).
+
 ## Run it
 
 ```bash
@@ -26,6 +28,10 @@ node scripts/posters.mjs   # photograph the scenes for the home page
 - `src/scenes/`: one file per scene. It talks to the engine and draws the result with WebGL 2 or Canvas.
 - `src/lib/assemble.ts`: the small WebAssembly assembler of "Breeding programs".
 - `src/components/Theatre.svelte`: the frame around every scene, with [Texuli](https://texuli.com) controls.
+
+- `experiments/wasm-border/`: how much it costs to cross between JavaScript and WebAssembly.
+
+Every push to `main` publishes the site with GitHub Pages (`.github/workflows/deploy.yml`).
 
 On a phone the scenes use fewer particles. Visitors who ask for less motion get a paused scene and a Play button.
 

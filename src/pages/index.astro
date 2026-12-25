@@ -7,7 +7,7 @@ import Room from '@/layouts/Room.astro';
 import { scenes } from '@/scenes/index.ts';
 ---
 
-<Room title="Wasm Lab: what a browser tab can really do" description="A black hole, a million particles, lava, programs that breed. Interactive WebAssembly scenes that your own processor computes, live, in a browser tab.">
+<Room title="Wasm Lab: what a browser tab can really do" description={brand.description}>
   <main>
     <div class="stage">
       <Theatre client:load bare slug="million" hint="A million particles that move away from your pointer." />
@@ -29,7 +29,7 @@ import { scenes } from '@/scenes/index.ts';
     </ul>
     <footer>
       <p>
-        Written in Rust, compiled to WebAssembly, and nothing here is a video. By <Link href={brand.author.url}>{brand.author.name}</Link>. The <Link href={brand.repository}>source</Link> is open. Buttons and sliders are from <Link href="https://texuli.com">Texuli</Link>, made by the author's company.
+        Written in Rust, compiled to WebAssembly, and nothing here is a video. By <Link href={brand.author.url}>{brand.author.name}</Link>. The <Link href={brand.repository}>source</Link> is open, and <Link href={brand.article}>the article</Link> tells what WebAssembly is. Buttons and sliders are from <Link href="https://texuli.com">Texuli</Link>, made by the author's company.
       </p>
     </footer>
   </main>
